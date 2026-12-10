@@ -1,3 +1,448 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GBA — GuildRun Battle Assistant</title>
-<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0e0e12;color:#f1e8c8;font:500 18px/1.5 system-ui,sans-serif}b{color:#d63a56;font-size:42px;letter-spacing:.06em}p{color:#8b8b95}</style></head>
-<body><div style="text-align:center"><b>GBA /</b><h1 style="margin:6px 0">GuildRun Battle Assistant</h1><p>The guide is on its way.</p></div></body></html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GBA — GuildRun Battle Assistant: Project Story</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700;900&family=Manrope:wght@400;600;700;800&family=Ruslan+Display&family=Cormorant+SC:wght@600;700&family=Roboto+Condensed:wght@400;700&family=Oswald:wght@400..700&family=Mulish:wght@400;600;800&family=Barlow+Condensed:wght@500;700;800&display=swap">
+<style>html,body{margin:0;background:#08070A;height:100%;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0}
+section{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;display:none !important}
+section.on{display:flex !important}
+:root{--bg:#0F0E13;--bg2:#16121C;--panel:#1C1A23;--line:#2E2B38;--ink:#F3EFE6;--soft:#BDB6C6;--red:#E0435F;--gold:#E8B64C;--teal:#4FD1B0}
+body{font-family:'Mulish',Arial,sans-serif;color:var(--ink)}
+section{counter-increment:page;padding:128px 128px 160px;background:var(--bg);color:var(--ink);font-family:'Mulish',Arial,sans-serif;display:flex;flex-direction:column;box-sizing:border-box}
+section.alt{background:var(--bg2)}
+section.statement{background:var(--red)}
+h1,h2,h3{font-family:'Oswald',Arial,sans-serif;text-transform:uppercase;margin:0;color:var(--ink)}
+h1{font-size:150px;font-weight:700;line-height:1}
+h2{font-size:72px;font-weight:600;line-height:1.08;margin:0 0 48px}
+h3{font-size:40px;font-weight:600;line-height:1.15;margin:0 0 16px}
+p{margin:0}
+.eyebrow{font-size:24px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--red);margin:0 0 16px}
+.lead{font-size:32px;line-height:1.45;color:var(--soft)}
+.small{font-size:24px;line-height:1.45;color:var(--soft)}
+.pg{position:absolute;left:128px;bottom:64px;width:1664px;font-size:24px;color:#7E7789;letter-spacing:.12em;text-transform:uppercase}
+.statement .pg{color:#4A1520}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.cards.two{grid-template-columns:repeat(2,1fr)}
+.cards.four{grid-template-columns:repeat(4,1fr);gap:24px}
+.card{background:var(--panel);padding:40px;border-top:4px solid var(--red);box-sizing:border-box}
+.card.gold{border-top-color:var(--gold)}
+.card.teal{border-top-color:var(--teal)}
+.card .txt{font-size:26px;line-height:1.45;color:var(--soft)}
+.card .k{font-size:24px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:0 0 12px}
+.shot{object-fit:contain;background:#08080B;border:2px solid var(--line);box-sizing:border-box}
+.cap{font-size:24px;color:var(--soft);margin:16px 0 0}
+.big{font-family:'Oswald',Arial,sans-serif;font-size:120px;font-weight:700;line-height:1;color:var(--ink)}
+.big.red{color:var(--red)}
+.big.gold{color:var(--gold)}
+.row{display:flex;gap:48px}
+.col{display:flex;flex-direction:column}
+.flow{display:flex;align-items:stretch;gap:0}
+.node{background:var(--panel);border:2px solid var(--line);padding:28px 28px;box-sizing:border-box;width:330px}
+.node.hot{border-color:var(--red)}
+.node .t{font-family:'Oswald',Arial,sans-serif;font-size:34px;font-weight:600;text-transform:uppercase;margin:0 0 10px;color:var(--ink)}
+.node .d{font-size:24px;line-height:1.4;color:var(--soft)}
+.arrow{width:64px;display:flex;align-items:center;justify-content:center}
+.quote{font-family:'Oswald',Arial,sans-serif;font-size:64px;font-weight:500;line-height:1.2;color:var(--ink);text-transform:none}
+.cmp{width:100%;font-size:26px;color:var(--soft)}
+.tag{font-size:24px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--teal)}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.in{animation:rise 600ms ease-out both;animation-delay:calc(var(--i,0) * 120ms)}
+.cards.dense{gap:24px}
+.cards.dense .card{padding:28px 32px}
+.cards.dense h3{font-size:34px;margin:0 0 10px}
+.cards.dense .txt{font-size:24px;line-height:1.4}
+.cards.dense .k{margin:0 0 8px}
+.stat{align-items:center;text-align:center}
+
+/* === MIX 02.12: контент — Bold Signal (оранжевая карточка), титул и финал — гильдейское знамя === */
+:root{--bg:#191919;--bg2:#1f1f1f;--panel:#242424;--line:#363636;--ink:#F5F1EA;--soft:#BDB7AE;--red:#FF5722;--gold:#E8B64C;--teal:#5FD3B8}
+body,section{font-family:'Manrope',Arial,sans-serif}
+section{background:linear-gradient(135deg,#161616 0%,#262626 55%,#151515 100%)}
+section.alt{background:linear-gradient(135deg,#1b1b1b 0%,#2b2b2b 50%,#181818 100%)}
+section::after{content:attr(data-n);position:absolute;right:120px;top:64px;font:900 120px/1 'Unbounded',sans-serif;color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.13)}
+section.statement{background:var(--red)}
+section.statement::after{-webkit-text-stroke-color:rgba(0,0,0,.25)}
+h1,h2,h3{font-family:'Unbounded',Arial,sans-serif;text-transform:none;letter-spacing:-.01em}
+h2{font-size:62px;font-weight:700;line-height:1.1;max-width:1450px}
+h3{font-size:34px;font-weight:600}
+.eyebrow{font-family:'Manrope',sans-serif;font-weight:800;color:var(--red);letter-spacing:.2em}
+.lead,.small,.card .txt,.node .d,.cap{font-family:'Manrope',sans-serif}
+.card{background:var(--panel);border-top:6px solid var(--red)}
+.card.gold{border-top-color:var(--gold)}
+.card.teal{border-top-color:#F5F1EA}
+.card .k{font-family:'Manrope',sans-serif;color:var(--red)}
+.card.gold .k{color:var(--gold)}
+.node{background:var(--panel);border:2px solid var(--line)}
+.node.hot{background:var(--red);border-color:var(--red)}
+.node.hot .t,.node.hot .d{color:#151515}
+.node .t{font-family:'Unbounded',sans-serif;font-size:30px;text-transform:none}
+.big{font-family:'Unbounded',sans-serif;font-weight:900;font-size:104px}
+.quote{font-family:'Unbounded',sans-serif;font-size:54px;font-weight:500;line-height:1.3}
+.shot{border:3px solid #F5F1EA;background:#0d0d0d}
+.shot.hl{box-shadow:16px 16px 0 var(--red)}
+.pg{color:#7d7770;font-family:'Manrope',sans-serif;font-weight:600}
+.cards.dense .card{padding:26px 30px}
+.hilite{background:var(--red);color:#151515;padding:40px 48px;box-sizing:border-box}
+.hilite .k,.hilite .txt,.hilite h3{color:#151515}
+/* было → стало */
+.ba{display:grid;grid-template-columns:240px 1fr 64px 1.25fr;gap:0 24px;align-items:center;margin:0 0 22px}
+.ba .lbl{font:800 24px 'Manrope',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.ba .was{font:500 28px/1.35 'Manrope',sans-serif;color:#8a847c;text-decoration:line-through;text-decoration-color:rgba(255,87,34,.7);text-decoration-thickness:2px;background:#1e1e1e;padding:26px 30px;border-left:4px solid #444}
+.ba .now{font:700 30px/1.35 'Manrope',sans-serif;color:#151515;background:var(--red);padding:26px 30px}
+.ba .ar{font:900 54px 'Unbounded',sans-serif;color:var(--red);text-align:center}
+/* знамя: титул и финал */
+section.banner{background:radial-gradient(ellipse at 30% 45%,#2a1d14 0%,#150f0b 55%,#0b0806 100%);font-family:'Roboto Condensed',sans-serif;color:#e9dcc0}
+section.banner::after{display:none}
+section.banner .glow{position:absolute;inset:0;background:radial-gradient(circle at 75% 20%,rgba(217,164,65,.16),transparent 40%),radial-gradient(circle at 10% 90%,rgba(142,42,34,.25),transparent 45%)}
+.flag{position:absolute;left:150px;top:0;width:820px;height:1000px}
+.flag svg{position:absolute;left:0;top:0;width:820px;height:1000px;max-width:none;max-height:none}
+.flag .bin{position:absolute;left:0;right:0;top:150px;text-align:center}
+.flag .kick{font:700 24px 'Roboto Condensed';letter-spacing:.3em;text-transform:uppercase;color:#f3d28a}
+.flag .gba{font:400 260px/1 'Ruslan Display',serif;margin:40px 0 0;color:#f3d28a;text-shadow:0 6px 0 #3b1410,0 0 40px rgba(243,210,138,.35)}
+.flag .sub{font:700 48px 'Cormorant SC',serif;color:#e9dcc0;letter-spacing:.04em}
+.flag .rule{width:420px;height:2px;margin:36px auto;background:linear-gradient(90deg,transparent,#d9a441,transparent)}
+.flag .motto{font:700 34px 'Cormorant SC',serif;color:#f3d28a;letter-spacing:.1em}
+.bside{position:absolute;left:1080px;top:150px;width:700px}
+.btag{display:inline-block;font:700 22px 'Roboto Condensed';letter-spacing:.2em;text-transform:uppercase;background:#8e2a22;color:#e9dcc0;padding:10px 26px;clip-path:polygon(14px 0,100% 0,calc(100% - 14px) 100%,0 100%)}
+.bside .bh{font:700 64px/1.05 'Cormorant SC',serif;color:#e9dcc0;margin:30px 0 24px}
+.bside .bp{font:400 30px/1.45 'Roboto Condensed';color:#cbb994;margin:0}
+.bshot{position:absolute;left:1080px;top:600px;width:700px;height:394px;object-fit:cover;clip-path:polygon(24px 0,100% 0,100% calc(100% - 24px),calc(100% - 24px) 100%,0 100%,0 24px)}
+.bframe{position:absolute;left:1072px;top:592px;width:716px;height:410px;border:2px solid #d9a441;box-sizing:border-box;clip-path:polygon(28px 0,100% 0,100% calc(100% - 28px),calc(100% - 28px) 100%,0 100%,0 28px)}
+.bcard{background:rgba(46,13,10,.6);border:2px solid rgba(217,164,65,.55);padding:30px 34px;margin:0 0 22px;clip-path:polygon(18px 0,100% 0,100% calc(100% - 18px),calc(100% - 18px) 100%,0 100%,0 18px)}
+.bcard h3{font:700 40px 'Cormorant SC',serif;color:#f3d28a;margin:0 0 8px;letter-spacing:.02em}
+.bcard p{font:400 26px/1.4 'Roboto Condensed';color:#cbb994;margin:0}
+
+/* palette 1 «Как оверлей» 02.12 */
+:root{--bg:#0c0c0f;--panel:#16161a;--line:#26262c;--ink:#F1EEF2;--soft:#A9A7B2;--red:#d63a56;--gold:#c9a24a;--teal:#2fb58a}
+section{background:radial-gradient(ellipse at 80% 0%,#1a1218 0%,#0c0c0f 55%,#08080a 100%)}section.alt{background:radial-gradient(ellipse at 20% 0%,#16121a 0%,#0c0c0f 60%,#08080a 100%)}
+.card{border-top-width:4px}.card.teal{border-top-color:var(--teal)}
+.hilite,.ba .now,.node.hot{background:linear-gradient(135deg,#d63a56,#a82640)!important;color:#fff!important}
+.hilite .k,.hilite .txt,.hilite h3,.hilite p,.ba .now,.node.hot .t,.node.hot .d{color:#fff!important}
+section.statement{background:radial-gradient(ellipse at 50% 30%,#3a1420 0%,#14090d 70%)}
+section.statement .big,section.statement .lead,section.statement p{color:#F1EEF2!important}section.statement .eyebrow{color:#d63a56!important}
+section.statement .big{color:#d63a56!important}
+.shot{border:2px solid #26262c}.shot.hl{box-shadow:none}
+.ba .was{border-left-color:#26262c}/* banner -> айдентика GBA (оверлей) 02.12 */
+section.banner{background:radial-gradient(ellipse at 30% 45%,#15151a 0%,#0b0b0d 55%,#070809 100%);font-family:Mulish,sans-serif;color:#e8e8ec}
+section.banner .glow{background:radial-gradient(circle at 75% 15%,rgba(214,58,86,.14),transparent 42%),radial-gradient(circle at 10% 90%,rgba(201,162,74,.08),transparent 45%)}
+.flag .kick{font:800 26px 'Barlow Condensed';letter-spacing:.34em;color:#c9a24a}
+.flag .gba{font:800 300px/1 'Barlow Condensed',Impact,sans-serif;letter-spacing:.04em;color:#f2f2f5;text-shadow:0 0 50px rgba(214,58,86,.35);margin:30px 0 0}
+.flag .gba i{font-style:normal;color:#d63a56;margin-left:.06em}
+.flag .sub{font:700 46px 'Barlow Condensed';letter-spacing:.06em;text-transform:uppercase;color:#cfd0d6}
+.flag .rule{background:linear-gradient(90deg,transparent,#d63a56,transparent)}
+.flag .motto{font:800 34px 'Barlow Condensed';letter-spacing:.16em;text-transform:uppercase;color:#c9a24a}
+.btag{font:800 22px 'Barlow Condensed';background:#d63a56;color:#fff}
+.bside .bh{font:800 72px/1.02 'Barlow Condensed';text-transform:uppercase;color:#f2f2f5;letter-spacing:.01em}
+.bside .bp{font:400 29px/1.5 Mulish,sans-serif;color:#8b8b95}
+.bframe{border-color:#26262c}
+.bcard{background:#0f0f12;border:1px solid #26262c;border-left:4px solid #d63a56;clip-path:none}
+.bcard h3{font:800 40px 'Barlow Condensed';text-transform:uppercase;letter-spacing:.03em;color:#c9a24a}
+.bcard p{font:400 25px/1.45 Mulish,sans-serif;color:#8b8b95}
+/* карточки без цветных полос сверху (Николай 02.12) */
+.card,.card.gold,.card.teal{border-top:1px solid #26262c!important;border-left:0;border-right:0;border-bottom:0}
+.bside .bh{font-size:64px}
+.card .k,.card.gold .k,.card.teal .k{color:var(--red)!important}.card.hilite .k{color:#fff!important}
+
+/* кириллица: Barlow Condensed её не знает -> Oswald */
+.flag .kick,.flag .sub,.flag .motto,.btag,.bside .bh,.bcard h3{font-family:'Oswald',sans-serif!important;font-weight:700!important}
+.bside .bh{font-size:60px!important;line-height:1.1}
+.flag .sub{font-size:40px!important}.flag .motto{font-size:30px!important}.bcard h3{font-size:36px!important}
+
+#nav{position:fixed;right:16px;bottom:12px;font:14px Mulish,sans-serif;color:#8a8494;z-index:9;user-select:none}
+#nav button{background:#1C1A23;color:#F3EFE6;border:1px solid #2E2B38;padding:6px 12px;margin-left:6px;cursor:pointer}
+@media print{@page{size:1920px 1080px;margin:0}html,body{overflow:visible;height:auto;background:none}#nav{display:none}#stage{position:static;transform:none !important;width:auto;height:auto}section{position:relative;display:flex !important;page-break-after:always}.in{animation:none}}
+</style></head><body><div id="stage"><section data-n="01" id="cover" class="banner">
+<div class="glow"></div>
+<div class="flag in" style="--i:0"><svg viewBox="0 0 820 1000" preserveAspectRatio="none"><defs><linearGradient id="gc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b1418"/><stop offset="1" stop-color="#0f0f12"/></linearGradient></defs>
+<polygon points="0,0 820,0 820,860 410,1000 0,860" fill="url(#gc)"/>
+<polygon points="24,0 796,0 796,846 410,976 24,846" fill="none" stroke="#d63a56" stroke-width="3"/>
+<polygon points="40,0 780,0 780,834 410,958 40,834" fill="none" stroke="#c9a24a" stroke-opacity=".35" stroke-width="1.5"/>
+<polygon points="410,830 440,860 410,890 380,860" fill="#d63a56"/></svg>
+<div class="bin"><div class="kick">Guildrun</div><div class="gba">GBA<i>/</i></div><div class="sub">GuildRun Battle Assistant</div><div class="rule"></div><div class="motto">Stylish · Fast · Reliable</div></div></div>
+<div class="bside in" style="--i:1"><span class="btag">The project story</span><div class="bh">A tool for fans,<br>from a fan</div><p class="bp">An overlay and statistics window for Guildrun: where it started, how the vision changed, how it works and what comes next.</p></div>
+<div class="bframe in" style="--i:2"></div><img class="bshot in" style="--i:2" src="img/en-obzor.png" alt="GBA window: statistics overview">
+
+</section>
+<section data-n="02" id="why" class="alt" style="justify-content:center">
+<p class="eyebrow">Why it exists</p>
+<p class="quote in" style="--i:0;width:1500px">“I fell in love with Guildrun from the very first seconds. I wanted to become part of it and build something useful for the community — so they could feel how amazing this game is.”</p>
+<p class="in" style="--i:1;margin-top:28px;font:800 30px Manrope,sans-serif;letter-spacing:.06em;color:var(--red)">— HefesTDD, creator of GBA</p>
+<p class="lead in" style="--i:2;margin-top:48px;width:1400px">The goal: a handy tracker with every stat you need at hand, and live analytics that free your head and help you make a comfortable choice. Creativity stays: off-meta builds are still very much in play.</p>
+<p class="pg">GBA · Why</p>
+
+</section>
+<section data-n="03" id="origin" style="padding-top:110px">
+<p class="eyebrow">Where it started</p>
+<h2 style="margin-bottom:32px">The first versions of GBA</h2>
+<div style="display:grid;grid-template-columns:repeat(3,536px);gap:22px 28px">
+<div class="col in" style="--i:0"><img class="shot" style="width:536px;height:258px;object-fit:cover;object-position:top" src="img/old-battle-intel.jpg" alt="“Battle Intelligence”: damage, synergy, win chance"><p class="cap" style="font-size:21px;margin-top:10px">“Battle Intelligence”: damage, synergy, win chance</p></div>
+<div class="col in" style="--i:1"><img class="shot" style="width:536px;height:258px;object-fit:cover;object-position:top" src="img/old-forecast.jpg" alt="“Forecast”: enemy formation read from the screen"><p class="cap" style="font-size:21px;margin-top:10px">“Forecast”: enemy formation read from the screen</p></div>
+<div class="col in" style="--i:2"><img class="shot" style="width:536px;height:258px;object-fit:cover;object-position:top" src="img/old-tierlists.jpg" alt="Tier lists and grades in a separate window"><p class="cap" style="font-size:21px;margin-top:10px">Tier lists and grades in a separate window</p></div>
+<div class="col in" style="--i:3"><img class="shot" style="width:536px;height:258px;object-fit:cover;object-position:top" src="img/proto-index.png" alt="First web interface: overview"><p class="cap" style="font-size:21px;margin-top:10px">First web interface: overview</p></div>
+<div class="col in" style="--i:4"><img class="shot" style="width:536px;height:258px;object-fit:cover;object-position:top" src="img/proto-index2.png" alt="Prototype: heroes and items"><p class="cap" style="font-size:21px;margin-top:10px">Prototype: heroes and items</p></div>
+<div class="col in" style="--i:5"><img class="shot" style="width:536px;height:258px;object-fit:cover;object-position:top" src="img/proto-index3.png" alt="Prototype: statistics window"><p class="cap" style="font-size:21px;margin-top:10px">Prototype: statistics window</p></div>
+</div>
+<p class="small" style="margin-top:20px;width:1664px;font-size:22px">A separate PySide6 window with screen recognition (OCR), then the first web prototypes. The idea was the same as today: everything important at hand during a run.</p>
+<p class="pg" style="bottom:40px">GBA · Origins</p>
+</section>
+<section data-n="04" id="shift" class="alt" style="padding-top:100px">
+<p class="eyebrow">How the vision changed</p>
+<h2 style="margin-bottom:28px;font-size:52px">From guessing on screen to knowing for sure</h2>
+<div class="ba" style="margin-bottom:10px"><p></p><p class="lbl" style="color:#8a847c">Before</p><p></p><p class="lbl" style="color:var(--red)">Now</p></div>
+<div class="ba in" style="--i:0"><p class="lbl">Behavior</p><p class="was">A separate window and screenshot recognition</p><p class="ar">→</p><p class="now">An overlay that lives with the game: hides when you minimize it, listens to hotkeys and knows the shop before you open it</p></div>
+<div class="ba in" style="--i:1"><p class="lbl">Statistics</p><p class="was">Pretty placeholder numbers</p><p class="ar">→</p><p class="now">Real statistics: thousands of community runs (redrift.gg, critcap) plus your own history</p></div>
+<div class="ba in" style="--i:2"><p class="lbl">Visuals</p><p class="was">A foreign tool on top of the game</p><p class="ar">→</p><p class="now">Looks like part of Guildrun itself: the same panels, plates, icons and in-game texts in two languages</p></div>
+<p class="lead in" style="--i:4;margin-top:0;font-size:28px;color:var(--ink);font-weight:700">The key turn: we stopped guessing and started reading what the game writes itself.</p>
+<p class="pg">GBA · Vision</p>
+</section>
+<section data-n="05" id="evolution">
+<p class="eyebrow">Three looks</p>
+<h2 style="font-size:54px;margin-bottom:32px">How the design and approach evolved</h2>
+<div class="row" style="gap:48px;align-items:flex-start">
+<div class="col" style="width:500px">
+<img class="shot in" style="--i:0;width:500px;height:427px" src="img/evo-battle-intel.jpg" alt="Early build “Battle Intelligence”: tier lists and ratings in a separate window">
+<p class="cap">“Battle Intelligence” — a separate window with tier lists and ratings</p>
+</div>
+<div class="col" style="width:900px">
+<img class="shot in" style="--i:1;width:900px;height:504px" src="img/evo-tactical.jpg" alt="Build “Tactical Premium”: a game-styled panel over the battle">
+<p class="cap">“Tactical Premium” — a game-styled panel right over the battle</p>
+</div>
+</div>
+<p class="small" style="margin-top:28px;width:1600px">The approach changed along with the look: from a neutral ratings window to Guildrun-styled panels over the game. These iterations grew into today’s GBA: dark panels, red tags, S/A/B/C ratings.</p>
+<p class="pg">GBA · Look</p>
+</section>
+<section data-n="06" id="arch">
+<p class="eyebrow">How the app works</p>
+<h2>Game → GBA → your screen</h2>
+<div class="flow"><div class="node in" style="--i:0;width:500px;padding:36px 40px"><p class="t" style="font-size:36px">Game</p><p class="d" style="font-size:28px">Records every battle and run by itself</p></div><div class="arrow"><svg width="48" height="28" viewBox="0 0 48 28" aria-label="arrow"><path d="M0 9h30V0l18 14-18 14v-9H0z" fill="#d63a56"/></svg></div><div class="node in" style="--i:1;width:500px;padding:36px 40px"><p class="t" style="font-size:36px">GBA</p><p class="d" style="font-size:28px">Reads those records and builds the stats</p></div><div class="arrow"><svg width="48" height="28" viewBox="0 0 48 28" aria-label="arrow"><path d="M0 9h30V0l18 14-18 14v-9H0z" fill="#d63a56"/></svg></div><div class="node hot in" style="--i:2;width:500px;padding:36px 40px"><p class="t" style="font-size:36px">Screen</p><p class="d" style="font-size:28px">Tips on top of the game — within a second</p></div></div>
+<div class="cards" style="margin-top:56px"><div class="card  in" style="--i:3"><h3>All on your PC</h3><p class="txt" style="font-size:27px">Works offline. Your data never leaves your computer.</p></div><div class="card hilite in" style="--i:4"><h3>Safe</h3><p class="txt" style="font-size:27px">We only read the game’s files and never touch the game itself. No logins, no passwords.</p></div><div class="card gold in" style="--i:5"><h3>Simple</h3><p class="txt" style="font-size:27px">Download, run — GBA finds the game on its own.</p></div></div>
+<p class="pg">GBA · How it works</p>
+</section>
+<section data-n="07" id="windows" class="alt">
+<p class="eyebrow">How the app lives in Windows</p>
+<h2>Next to the game, never in its way</h2>
+<div class="cards"><div class="card  in" style="--i:0"><h3>On top of the game</h3><p class="txt" style="font-size:27px">A transparent overlay that hides together with the game.</p></div><div class="card  in" style="--i:1"><h3>Hotkeys</h3><p class="txt" style="font-size:27px">F10 — hide, F9 — click-through, F8 — big window. All rebindable.</p></div><div class="card gold in" style="--i:2"><h3>Looks after itself</h3><p class="txt" style="font-size:27px">Finds the game, watches its window and brings it back if something freezes.</p></div></div>
+<div class="hilite in" style="--i:4;margin-top:40px;padding:32px 48px;display:grid;grid-template-columns:repeat(3,1fr);gap:40px"><div><p class="big" style="font-size:84px;color:inherit">~40 MB</p><p style="font:700 26px/1.3 Manrope,sans-serif;color:inherit;margin-top:8px">of memory</p></div><div><p class="big" style="font-size:84px;color:inherit">&lt;2%</p><p style="font:700 26px/1.3 Manrope,sans-serif;color:inherit;margin-top:8px">CPU</p></div><div><p class="big" style="font-size:84px;color:inherit">Seconds</p><p style="font:700 26px/1.3 Manrope,sans-serif;color:inherit;margin-top:8px">from event to tip</p></div></div>
+<p class="small" style="margin-top:18px">Light because it reads only what’s new and never scans the screen.</p>
+<p class="pg">GBA · Windows</p>
+</section>
+<section data-n="08" id="stats">
+<p class="eyebrow">How stats are collected</p>
+<h2>Every battle — an entry in the chronicle</h2>
+<div class="cards four"><div class="card in" style="--i:0"><p class="k">01 · Battle</p><p class="txt" style="font-size:27px">The game records your team: heroes, items, relics.</p></div><div class="card in" style="--i:1"><p class="k">02 · Run</p><p class="txt" style="font-size:27px">We add the shop, the route and crossroads.</p></div><div class="card in" style="--i:2"><p class="k">03 · History</p><p class="txt" style="font-size:27px">Everything goes into a chronicle on your PC.</p></div><div class="card gold in" style="--i:3"><p class="k">04 · Tips</p><p class="txt" style="font-size:27px">Community grades plus your own stats.</p></div></div>
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:48px;margin-top:64px"><div class="col stat"><p class="big red">At once</p><p class="small">your whole past history — on first launch</p></div><div class="col stat"><p class="big red">Live</p><p class="small">updates right during the run</p></div><div class="col stat"><p class="big red">0</p><p class="small">bytes of your data sent online</p></div></div>
+<p class="pg">GBA · Stats</p>
+</section>
+<section data-n="09" id="hard" class="alt">
+<p class="eyebrow">Challenges along the way</p>
+<h2>What we had to beat</h2>
+<div class="cards dense">
+<div class="card in" style="--i:0"><h3>Screen recognition</h3><p class="txt">OCR was wrong and slow. The fix: drop it completely and read what the game writes itself.</p></div>
+<div class="card in" style="--i:1"><h3>A closed run file</h3><p class="txt">The save is undocumented binary MessagePack. We wrote our own decoder and mapped the structure from samples.</p></div>
+<div class="card in" style="--i:2"><h3>Delayed saves</h3><p class="txt">Up to 20+ seconds between an event and the save. We merge the log and the file so the shop doesn’t get stuck.</p></div>
+<div class="card gold in" style="--i:3"><h3>Game data in IL2CPP</h3><p class="txt">Monster stats and stage layouts hide in compiled code. We built the tools and extracted every enemy’s strength and the layouts of every battle.</p></div>
+<div class="card gold in" style="--i:4"><h3>Windows quirks</h3><p class="txt">Cyrillic broke .bat files, transparent windows, Alt+Tab, a blank WebView2 window, SmartScreen.</p></div>
+<div class="card teal in" style="--i:5"><h3>Other people’s PCs</h3><p class="txt">Different Steam paths, different Windows languages. Auto-detection and a program that keeps its folder clean.</p></div>
+</div>
+<p class="pg">GBA · Challenges</p>
+
+</section>
+<section data-n="10" id="features">
+<p class="eyebrow">Key features</p>
+<h2>What GBA can do</h2>
+<div class="cards dense">
+<div class="card in" style="--i:0"><p class="k">Live</p><h3>Run overlay</h3><p class="txt">Team, ranks, relics, item tips, a graded shop — refreshed within seconds.</p></div>
+<div class="card in" style="--i:1"><p class="k">Choices</p><h3>Choices without guesswork</h3><p class="txt">Crossroads, events, boss rewards, rank upgrades. Every choice comes with a tip: what players pick and how often they win. And endless mode keeps your records.</p></div>
+<div class="card in" style="--i:2"><p class="k">History</p><h3>Guild chronicle</h3><p class="txt">Every run: team, battles, outcome. Win streaks, records, favourite hero and item.</p></div>
+<div class="card gold in" style="--i:3"><p class="k">New</p><h3>Simulator</h3><p class="txt">A hex board, enemy layouts for any stage, attack ranges, who hits whom and stage power.</p></div>
+<div class="card gold in" style="--i:4"><p class="k">Reference</p><h3>Database</h3><p class="txt">Heroes, items and relics with descriptions from the game itself, tiers and personal win rate.</p></div>
+<div class="card teal in" style="--i:5"><p class="k">Comfort</p><h3>RU / EN, hotkeys</h3><p class="txt">Two languages from the game’s official texts, hotkeys, opacity, window modes.</p></div>
+</div>
+<p class="pg">GBA · Features</p>
+
+</section>
+<section data-n="11" id="refs" class="alt">
+<p class="eyebrow">Visual references</p>
+<h2>Three options → one hybrid</h2>
+<div class="row" style="gap:48px;align-items:flex-start">
+<div class="col" style="width:560px">
+<p class="lead" style="font-size:28px">Inspired by the best overlays: PoE Overlay II, Porofessor, TFT overlays, Dota Plus — and above all by Guildrun’s own style.</p>
+<p class="lead" style="font-size:28px;margin-top:28px">We made three options: <b>A</b> “Guild”, <b>B</b> “Torn rhythm”, <b>C</b> “Tactical”. The hybrid won: style B, the chronicle from A and S/A/B/C grades from C.</p>
+</div>
+<div class="col" style="width:1056px">
+<img class="shot in" style="--i:0;width:1056px;height:270px" src="img/proto-index.png" alt="Mockup: three visual options">
+<img class="shot in" style="--i:1;width:1056px;height:270px;margin-top:24px" src="img/proto-index3.png" alt="Hybrid style mockup v3">
+</div>
+</div>
+<p class="pg">GBA · Visuals</p>
+
+</section>
+<section data-n="12" id="screens1">
+<p class="eyebrow">What it looks like today</p>
+<h2>Overview and chronicle</h2>
+<div class="row" style="gap:32px;align-items:flex-start">
+<div class="col" style="width:1100px">
+<img class="shot in" style="--i:0;width:1100px;height:619px" src="img/en-obzor.png" alt="Overview tab: completed runs, records, favourite hero and item">
+</div>
+<div class="col" style="width:532px">
+<img class="shot in" style="--i:1;width:532px;height:300px" src="img/en-letopis.png" alt="Chronicle tab: list of runs with team and outcome">
+<p class="small" style="margin-top:24px">Left — the live panel of the current run; right — totals for all time, the patch or the week. The chronicle keeps every run with its team and outcome.</p>
+</div>
+</div>
+<p class="pg">GBA · Screens</p>
+
+</section>
+<section data-n="13" id="screens2" class="alt">
+<p class="eyebrow">Highlights</p>
+<h2>Simulator and overlay</h2>
+<div class="row" style="gap:32px;align-items:flex-start">
+<img class="shot in" style="--i:0;width:1100px;height:619px" src="img/en-sim.png" alt="Simulator tab: hex board, monsters with ranges, target arrows">
+<img class="shot in" style="--i:1;width:276px;height:619px" src="img/en-overlay.png" alt="Compact overlay on top of the game">
+<div class="col" style="width:224px">
+<p class="small">The simulator knows the enemy layout of every battle and each enemy’s attack range.</p>
+<p class="small" style="margin-top:24px">The overlay is a slim column over the game: team, shop, tips, route.</p>
+</div>
+</div>
+<p class="pg">GBA · Screens</p>
+
+</section>
+<section data-n="14" id="howto" class="statement" style="justify-content:center">
+<p class="eyebrow in" style="--i:0;color:#4A1520">Part two</p>
+<h1 class="in" style="--i:1;font-size:132px;color:#fff">How to use GBA</h1>
+<p class="lead in" style="--i:2;color:#fff;opacity:.9;margin-top:28px;width:1400px">Real footage from a real run: what you see on screen, what it means and where to click.</p>
+<p class="pg">GBA · How to use it</p>
+</section>
+<section data-n="15" id="howto-start">
+<p class="eyebrow">Getting started</p>
+<h2>Three steps, then just play</h2>
+<div class="cards"><div class="card in" style="--i:0"><p class="k">01 · Download</p><p class="txt">Unpack the GBA folder anywhere. No installer, no account, no password.</p></div><div class="card in" style="--i:1"><p class="k">02 · Run GBA.exe</p><p class="txt">GBA finds the game and reads your whole history on first launch — every run you have already played.</p></div><div class="card gold in" style="--i:2"><p class="k">03 · Play</p><p class="txt">The overlay appears next to the game and follows the run by itself. Updates arrive through the tray icon.</p></div></div>
+<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:32px;margin-top:64px">
+<div class="col in" style="--i:3"><p class="big red" style="font-size:88px">F10</p><p class="small">hide / show the overlay</p></div>
+<div class="col in" style="--i:4"><p class="big red" style="font-size:88px">F9</p><p class="small">click-through: the window never gets in the way</p></div>
+<div class="col in" style="--i:5"><p class="big red" style="font-size:88px">F8</p><p class="small">compact overlay ⇄ extended mode</p></div>
+<div class="col in" style="--i:6"><p class="big gold" style="font-size:88px">Any</p><p class="small">key or mouse button — every hotkey can be rebound</p></div></div>
+<p class="pg">GBA · How to use it</p>
+</section>
+<section data-n="16" id="howto-overlay" class="alt">
+<p class="eyebrow">The compact overlay</p>
+<h2 style="margin-bottom:36px">One slim column next to the game</h2>
+<div class="row" style="gap:56px;align-items:flex-start">
+<video class="shot in" style="--i:0;width:316px;height:632px" src="img/ui-overlay.mp4" autoplay muted loop playsinline aria-label="Compact overlay scrolling from team to shop"></video>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;width:1160px">
+<div class="card in" style="--i:1"><p class="k">Top</p><p class="txt">Triggers of the run, floor, team with win rates, relics.</p></div>
+<div class="card in" style="--i:2"><p class="k">Best in slot</p><p class="txt">The strongest items for your heroes right now.</p></div>
+<div class="card in" style="--i:3"><p class="k">Combos</p><p class="txt">Teams that win together — and who in the shop completes yours.</p></div>
+<div class="card gold in" style="--i:4"><p class="k">Shop</p><p class="txt">Every offer graded for this team. Hover for details, click to open its card.</p></div>
+</div></div>
+<p class="pg">GBA · How to use it</p>
+</section>
+<section data-n="17" id="howto-shop" class="alt">
+<p class="eyebrow">Reading the shop</p>
+<h2 style="margin-bottom:36px">Rings, dots and the A-chance</h2>
+<div class="row" style="gap:40px;align-items:flex-start">
+<video class="shot in" style="--i:0;width:1120px;height:630px" src="img/g-shop.mp4" autoplay muted loop playsinline aria-label="Shop in the game with the GBA overlay"></video>
+<div class="col" style="width:504px;gap:18px"><div class="card in" style="--i:1;padding:24px 28px"><p class="k" style="margin-bottom:6px">Ring</p><p class="txt" style="font-size:23px">How good the hero or item is now: tier, rank and chosen passives. Full ring = 5.</p></div><div class="card in" style="--i:2;padding:24px 28px"><p class="k" style="margin-bottom:6px">Dots under items</p><p class="txt" style="font-size:23px">How well the item fits each of your heroes. Half a dot = ½.</p></div><div class="card in" style="--i:3;padding:24px 28px"><p class="k" style="margin-bottom:6px">Frames</p><p class="txt" style="font-size:23px">Green — we advise buying. Faded — not enough shards. Blue — shop is frozen.</p></div><div class="card gold in" style="--i:4;padding:24px 28px"><p class="k" style="margin-bottom:6px">Chance A / S</p><p class="txt" style="font-size:23px">Grows with every shop and reroll; GBA shows now, next and within 3 rerolls.</p></div></div>
+</div>
+<p class="pg">GBA · How to use it</p>
+</section>
+<section data-n="18" id="howto-choices">
+<p class="eyebrow">Choices</p>
+<h2 style="margin-bottom:36px">A tip at every fork</h2>
+<div class="row" style="gap:40px;align-items:flex-start">
+<video class="shot in" style="--i:0;width:1120px;height:630px" src="img/g-rank.mp4" autoplay muted loop playsinline aria-label="Rank-up and ability upgrade choice"></video>
+<div class="col" style="width:504px;gap:18px"><div class="card in" style="--i:1;padding:24px 28px"><p class="k" style="margin-bottom:6px">Hero choice</p><p class="txt" style="font-size:23px">Each hero comes with a relic; GBA grades both and marks the best set. After a reroll it reads the new trio from the screen.</p></div><div class="card in" style="--i:2;padding:24px 28px"><p class="k" style="margin-bottom:6px">Upgrades</p><p class="txt" style="font-size:23px">On a rank-up GBA marks the best choice for this hero.</p></div><div class="card gold in" style="--i:3;padding:24px 28px"><p class="k" style="margin-bottom:6px">Crossroads</p><p class="txt" style="font-size:23px">How often you took each path — and, for fights, how they went.</p></div></div>
+</div>
+<p class="pg">GBA · How to use it</p>
+</section>
+<section data-n="19" id="howto-extended" class="alt">
+<p class="eyebrow">F8 — extended mode</p>
+<h2 style="margin-bottom:36px">Your history, over the game</h2>
+<div class="row" style="gap:40px;align-items:flex-start">
+<video class="shot in" style="--i:0;width:1120px;height:630px" src="img/g-ext.mp4" autoplay muted loop playsinline aria-label="Extended mode over the game"></video>
+<div class="col" style="width:504px;gap:18px"><div class="card in" style="--i:1;padding:24px 28px"><p class="k" style="margin-bottom:6px">Overview</p><p class="txt" style="font-size:23px">Win rates for Red Rift and SSS, records, favourite hero and item.</p></div><div class="card in" style="--i:2;padding:24px 28px"><p class="k" style="margin-bottom:6px">Chronicle</p><p class="txt" style="font-size:23px">Every run with team and outcome. Filter wins, defeats and difficulty.</p></div><div class="card in" style="--i:3;padding:24px 28px"><p class="k" style="margin-bottom:6px">Heroes</p><p class="txt" style="font-size:23px">Your stats per hero, best items and combos.</p></div><div class="card gold in" style="--i:4;padding:24px 28px"><p class="k" style="margin-bottom:6px">Back</p><p class="txt" style="font-size:23px">F8 again — and you are back to the compact overlay.</p></div></div>
+</div>
+<p class="pg">GBA · How to use it</p>
+</section>
+<section data-n="20" id="howto-card">
+<p class="eyebrow">Knowledge base</p>
+<h2 style="margin-bottom:36px">Shop → full card in one click</h2>
+<div class="row" style="gap:40px;align-items:flex-start">
+<div class="col" style="width:812px"><video class="shot in" style="--i:0;width:812px;height:457px" src="img/ui-shopcard.mp4" autoplay muted loop playsinline aria-label="Clicking a shop offer opens its card"></video><p class="cap">Click any offer — its card opens: stats, effect, heroes it works best with.</p></div>
+<div class="col" style="width:812px"><video class="shot in" style="--i:1;width:812px;height:457px" src="img/ui-dbpills.mp4" autoplay muted loop playsinline aria-label="Database filters In shop and Fits my team"></video><p class="cap">Database filters: <b style="color:#F3EFE6">In shop</b> right now and <b style="color:#F3EFE6">Fits my team</b>.</p></div>
+</div>
+<p class="pg">GBA · How to use it</p>
+</section>
+<section data-n="21" id="howto-sim">
+<p class="eyebrow">Simulator</p>
+<h2 style="margin-bottom:36px">Know the enemy before the fight</h2>
+<div class="row" style="gap:40px;align-items:flex-start">
+<video class="shot in" style="--i:0;width:1120px;height:630px" src="img/g-sim.mp4" autoplay muted loop playsinline aria-label="Simulator before a battle"></video>
+<div class="col" style="width:504px;gap:18px"><div class="card in" style="--i:1;padding:24px 28px"><p class="k" style="margin-bottom:6px">Layout</p><p class="txt" style="font-size:23px">The enemy layout of every battle and stage, straight from the game files.</p></div><div class="card in" style="--i:2;padding:24px 28px"><p class="k" style="margin-bottom:6px">Ranges</p><p class="txt" style="font-size:23px">Who hits whom: attack ranges and targets on the hex board.</p></div><div class="card gold in" style="--i:3;padding:24px 28px"><p class="k" style="margin-bottom:6px">Then fight</p><p class="txt" style="font-size:23px">Place your team with the plan in mind — the overlay keeps following the run.</p></div></div>
+</div>
+<p class="pg">GBA · How to use it</p>
+</section>
+<section data-n="22" id="howto-settings" class="alt">
+<p class="eyebrow">Make it yours</p>
+<h2 style="margin-bottom:36px">Settings that stay out of the way</h2>
+<div class="row" style="gap:56px;align-items:flex-start">
+<video class="shot in" style="--i:0;width:316px;height:632px" src="img/ui-settings.mp4" autoplay muted loop playsinline aria-label="Overlay settings panel"></video>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;width:1160px"><div class="card in" style="--i:1"><p class="k">Hotkeys</p><p class="txt">Any key, combination or mouse button for hide, click-through and extended mode.</p></div><div class="card in" style="--i:2"><p class="k">Window</p><p class="txt">Ready sizes for the extended window. The overlay remembers its place and comes back if a monitor is unplugged.</p></div><div class="card in" style="--i:3"><p class="k">Start</p><p class="txt">Start with Windows and wait quietly in the tray until the game opens.</p></div><div class="card gold in" style="--i:4"><p class="k">Data</p><p class="txt">Shared sources — community grades plus your runs — or only your own logs.</p></div></div></div>
+<p class="pg">GBA · How to use it</p>
+</section>
+<section data-n="23" id="numbers">
+<p class="eyebrow">In numbers</p>
+<h2>What GBA already knows</h2>
+<div style="display:grid;grid-template-columns:1.4fr 1fr;gap:64px;align-items:center;margin-top:8px"><div class="hilite" style="padding:48px 56px"><p class="big" style="font-size:150px;color:inherit;line-height:1">16,000+</p><p style="font:800 36px/1.3 Manrope;color:inherit;margin-top:12px">community runs behind every GBA grade</p><p style="font:600 26px/1.4 Manrope;color:inherit;margin-top:12px;opacity:.75">redrift.gg and critcap, patch 0.5.14</p></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:40px"><div class="col stat in" style="--i:0"><p class="big" style="font-size:80px">25</p><p class="small" style="margin-top:8px">heroes</p></div><div class="col stat in" style="--i:1"><p class="big" style="font-size:80px">500+</p><p class="small" style="margin-top:8px">items and relics</p></div><div class="col stat in" style="--i:2"><p class="big" style="font-size:80px;white-space:nowrap;letter-spacing:-.03em">2&nbsp;acts</p><p class="small" style="margin-top:8px">every battle and every enemy layout</p></div><div class="col stat in" style="--i:3"><p class="big" style="font-size:80px">17</p><p class="small" style="margin-top:8px">enemy types — and each one’s strength on any stage</p></div></div></div>
+<p class="small" style="margin-top:44px;width:1500px">Your own history is added automatically on first launch.</p>
+<p class="pg">GBA · Numbers</p>
+</section>
+<section data-n="24" id="effort" class="statement" style="justify-content:center;align-items:center;text-align:center">
+<p class="eyebrow" style="color:#d63a56;text-align:center">What it took</p>
+<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:40px;width:1660px;margin-top:24px"><div class="col stat in" style="--i:0"><p class="big" style="font-size:170px;line-height:1;color:inherit">200+</p><p class="lead" style="color:inherit;font-weight:800">versions</p></div><div class="col stat in" style="--i:1"><p class="big" style="font-size:170px;line-height:1;color:inherit">4</p><p class="lead" style="color:inherit;font-weight:800">AI teammates</p></div><div class="col stat in" style="--i:2"><p class="big" style="font-size:170px;line-height:1;color:inherit">12+</p><p class="lead" style="color:inherit;font-weight:800">tools</p></div><div class="col stat in" style="--i:3"><p class="big" style="font-size:170px;line-height:1;color:inherit">2</p><p class="lead" style="color:inherit;font-weight:800">languages</p></div></div>
+<p class="in" style="--i:4;margin-top:36px;font:700 30px Manrope;letter-spacing:.06em;color:inherit">Python · WebView2 · .NET · Il2CppDumper · UnityPy · GitHub Actions</p><p class="quote in" style="--i:5;margin-top:64px;font-size:54px;color:inherit;text-align:center;width:1500px">That was the alpha. Next — the beta, together with you.</p>
+<p class="pg" style="color:#8b8b95">GBA · How it was built</p>
+</section>
+<section data-n="25" id="next" class="alt">
+<p class="eyebrow">Next steps</p>
+<h2>The road to release</h2>
+<div class="cards four"><div class="card hilite in" style="--i:0"><p class="k">✓ Done</p><h3>Alpha</h3><p class="txt" style="font-size:27px">200+ versions, all tested in live runs.</p></div><div class="card in" style="--i:1"><p class="k">Next</p><h3>Beta, together with you</h3><p class="txt" style="font-size:27px">First testers, any PC, a clear first launch.</p></div><div class="card in" style="--i:2"><p class="k">Then</p><h3>Polish from feedback</h3><p class="txt" style="font-size:27px">Your ideas and bug reports, agreements with stats sources.</p></div><div class="card gold in" style="--i:3"><p class="k">Finish</p><h3>Release</h3><p class="txt" style="font-size:27px">Auto-updates — and GBA for the whole community.</p></div></div>
+<p class="lead" style="margin-top:56px;width:1500px">A dream for later: a simulator that predicts not just targets but damage and abilities — and shows honestly how well it matches real battles.</p>
+<p class="pg">GBA · Next</p>
+</section>
+<section data-n="26" id="support">
+<p class="eyebrow">Support</p>
+<h2>How GBA will live after release</h2>
+<div class="cards two">
+<div class="card in" style="--i:0"><h3>Game patches</h3><p class="txt">Hero, item and monster tables are re-read from the game files by a script — new patches are picked up quickly.</p></div>
+<div class="card in" style="--i:1"><h3>App updates</h3><p class="txt">Every change is built into GBA.exe automatically on GitHub, and the app will offer new versions by itself.</p></div>
+<div class="card gold in" style="--i:2"><h3>Log and watchdog</h3><p class="txt">A detailed work log finds the cause of a crash without long back-and-forth; the watchdog heals a frozen window.</p></div>
+<div class="card teal in" style="--i:3"><h3>Community voice</h3><p class="txt">Ideas and bugs from players go into a shared task list. Verified versions are kept: you can always roll back.</p></div>
+</div>
+<p class="pg">GBA · Support</p>
+
+</section>
+<section data-n="27" id="thanks" class="banner">
+<div class="glow"></div>
+<div class="flag in" style="--i:0"><svg viewBox="0 0 820 1000" preserveAspectRatio="none"><defs><linearGradient id="gt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b1418"/><stop offset="1" stop-color="#0f0f12"/></linearGradient></defs>
+<polygon points="0,0 820,0 820,860 410,1000 0,860" fill="url(#gt)"/>
+<polygon points="24,0 796,0 796,846 410,976 24,846" fill="none" stroke="#d63a56" stroke-width="3"/>
+<polygon points="40,0 780,0 780,834 410,958 40,834" fill="none" stroke="#c9a24a" stroke-opacity=".35" stroke-width="1.5"/>
+<polygon points="410,830 440,860 410,890 380,860" fill="#d63a56"/></svg>
+<div class="bin"><div class="kick">Guildrun</div><div class="gba">GBA<i>/</i></div><div class="sub">GuildRun Battle Assistant</div><div class="rule"></div><div class="motto">Stylish · Fast · Reliable</div></div></div>
+<div class="bside" style="top:130px"><span class="btag">Thank you</span><div class="bh" style="margin-bottom:36px">Words of thanks</div>
+<div class="bcard in" style="--i:1"><h3>To Artyom (XZey)</h3><p>For access to powerful Claude models and top-tier tools.</p></div>
+<div class="bcard in" style="--i:2"><h3>critcap and redrift.gg</h3><p>For open databases and community statistics that became the foundation of our analysis.</p></div>
+<div class="bcard in" style="--i:3"><h3>Leyline and the players</h3><p>For Guildrun — a game you fall in love with in seconds — and for the community around it.</p></div>
+</div>
+
+</section>
+</div>
+<div id="nav"><span id="num"></span><button onclick="go(-1)">←</button><button onclick="go(1)">→</button><button onclick="fs()">⛶</button></div>
+<script>
+var S=[].slice.call(document.querySelectorAll('section')),i=0;
+function fit(){var k=Math.min(innerWidth/1920,innerHeight/1080),st=document.getElementById('stage');st.style.transform='scale('+k+') translate(-50%,-50%)';st.style.transformOrigin='0 0';st.style.left='50%';st.style.top='50%';st.style.transform='translate(-50%,-50%) scale('+k+')';st.style.transformOrigin='50% 50%'}
+function show(n){i=Math.max(0,Math.min(S.length-1,n));S.forEach(function(s,j){s.classList.toggle('on',j==i);[].forEach.call(s.querySelectorAll('video'),function(v){if(j==i){try{v.currentTime=0;v.play()}catch(e){}}else v.pause()})});document.getElementById('num').textContent=(i+1)+' / '+S.length;try{history.replaceState(null,'','#'+(i+1))}catch(e){}}
+function go(d){show(i+d)}function fs(){var d=document.documentElement;(d.requestFullscreen||d.webkitRequestFullscreen||function(){}).call(d)}
+addEventListener('keydown',function(e){if(['ArrowRight','PageDown',' ','Enter'].indexOf(e.key)>=0)go(1);if(['ArrowLeft','PageUp','Backspace'].indexOf(e.key)>=0)go(-1);if(e.key=='f')fs()});
+var x0=null;addEventListener('touchstart',function(e){x0=e.touches[0].clientX});addEventListener('touchend',function(e){if(x0==null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)go(dx<0?1:-1);x0=null});
+addEventListener('click',function(e){if(e.target.closest('#nav'))return;go(e.clientX>innerWidth/2?1:-1)});
+addEventListener('resize',fit);fit();show((parseInt(location.hash.slice(1))||1)-1);
+</script></body></html>
